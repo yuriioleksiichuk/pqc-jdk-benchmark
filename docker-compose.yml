@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  benchmark-jdk17:
+    build:
+      context: ./benchmark-jdk17
+      dockerfile: Dockerfile
+    container_name: pqc-benchmark-jdk17
+    volumes:
+      - ./results/jdk17:/results
+    environment:
+      - JMH_OUTPUT=/results/jmh-results.json
+      - WARMUP_ITERATIONS=5
+      - MEASUREMENT_ITERATIONS=10
+      - FORKS=2
+    cpu_count: 2          
+    mem_limit: 2g
+
+  benchmark-jdk21:
+    build:
+      context: ./benchmark-jdk21
+      dockerfile: Dockerfile
+    container_name: pqc-benchmark-jdk21
+    volumes:
+      - ./results/jdk21:/results
+    environment:
+      - JMH_OUTPUT=/results/jmh-results.json
+      - WARMUP_ITERATIONS=5
+      - MEASUREMENT_ITERATIONS=10
+      - FORKS=2
+    cpu_count: 2
+    mem_limit: 2g
+
+  benchmark-jdk25:
+    build:
+      context: ./benchmark-jdk25
+      dockerfile: Dockerfile
+    container_name: pqc-benchmark-jdk25
+    volumes:
+      - ./results/jdk25:/results
+    environment:
+      - JMH_OUTPUT=/results/jmh-results.json
+      - WARMUP_ITERATIONS=5
+      - MEASUREMENT_ITERATIONS=10
+      - FORKS=2
+    cpu_count: 2
+    mem_limit: 2g
